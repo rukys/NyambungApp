@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loopback_app_name">Nyambung Loopback</string>
+    <string name="loopback_title">Uji loopback</string>
+    <string name="loopback_instruction">Pasang headset kabel dulu. Suara dari mic direkam, di-encode dengan Opus, di-decode lagi, lalu diputar di headset.</string>
+    <string name="loopback_speaker_warning">Tanpa headset, suara dari speaker masuk lagi ke mic dan bisa berdengung.</string>
+    <string name="loopback_bitrate_label">Bitrate</string>
+    <string name="loopback_bitrate_option">%1$d kbps</string>
+    <string name="loopback_start_button">Mulai</string>
+    <string name="loopback_stop_button">Berhenti</string>
+    <string name="loopback_stats_title">Statistik</string>
+    <string name="loopback_stat_processed_frames">Frame diproses</string>
+    <string name="loopback_stat_dtx_frames">Frame hening (tidak dikirim)</string>
+    <string name="loopback_stat_failed_frames">Frame gagal</string>
+    <string name="loopback_stat_average_packet">Rata-rata ukuran paket (byte)</string>
+    <string name="loopback_stat_bitrate">Bitrate terukur</string>
+    <string name="loopback_stat_bitrate_value">%1$.1f kbps</string>
+    <string name="loopback_stat_effects">Efek suara aktif</string>
+    <string name="loopback_effect_echo_canceler">peredam gema</string>
+    <string name="loopback_effect_noise_suppressor">peredam bising</string>
+    <string name="loopback_effect_automatic_gain_control">penguat otomatis</string>
+    <string name="loopback_effects_none">tidak ada</string>
+    <string name="loopback_failure_codec">Codec Opus gagal dibuat.</string>
+    <string name="loopback_failure_microphone">Mikrofon tidak bisa dibuka. Mungkin sedang dipakai app lain.</string>
+    <string name="loopback_failure_speaker">Pemutar suara tidak bisa dibuka.</string>
+    <string name="loopback_failure_audio_start">Rekam atau putar suara gagal dimulai.</string>
+    <string name="loopback_failure_microphone_read">Mikrofon berhenti mengirim suara.</string>
+    <string name="loopback_permission_denied">Izin mikrofon ditolak. Uji loopback butuh mikrofon.</string>
+</resources>

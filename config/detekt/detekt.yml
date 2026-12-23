@@ -26,6 +26,16 @@ complexity:
     thresholdInObjects: 15
     ignorePrivate: true
 
+exceptions:
+  SwallowedException:
+    active: true
+    ignoredExceptionTypes:
+      - 'InterruptedException'
+      - 'MalformedURLException'
+      - 'NumberFormatException'
+      - 'ParseException'
+      - 'UnsupportedOperationException'
+
 naming:
   FunctionNaming:
     active: true
