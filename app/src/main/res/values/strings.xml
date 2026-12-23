@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nyambung</string>
+    <string name="home_tagline">Ngobrol antar HP tanpa sinyal, pakai headset.</string>
+    <string name="home_create_room_button">Buat room</string>
+</resources>

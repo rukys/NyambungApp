@@ -1,0 +1,66 @@
+complexity:
+  LongMethod:
+    active: true
+    threshold: 60
+    ignoreAnnotated:
+      - 'Composable'
+  LongParameterList:
+    active: true
+    functionThreshold: 5
+    constructorThreshold: 7
+    ignoreDefaultParameters: false
+    ignoreAnnotated:
+      - 'Composable'
+  NestedBlockDepth:
+    active: true
+    threshold: 4
+  ComplexCondition:
+    active: true
+  CyclomaticComplexMethod:
+    active: true
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - 'Composable'
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+
+style:
+  MagicNumber:
+    active: true
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+    ignorePropertyDeclaration: true
+    ignoreAnnotated:
+      - 'Preview'
+  ForbiddenComment:
+    active: true
+    comments:
+      - value: 'TODO'
+        reason: 'CODING_RULES.md section 1 forbids TODO in code.'
+      - value: 'FIXME'
+        reason: 'CODING_RULES.md section 1 forbids FIXME in code.'
+      - value: 'HACK'
+        reason: 'CODING_RULES.md section 1 forbids HACK in code.'
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated:
+      - 'Preview'
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  WildcardImport:
+    active: true
+
+comments:
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false
