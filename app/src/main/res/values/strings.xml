@@ -1,6 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Nyambung</string>
-    <string name="home_tagline">Ngobrol antar HP tanpa sinyal, pakai headset.</string>
+
+    <string name="welcome_tagline">Ngobrol antar HP tanpa sinyal, pakai headset.</string>
+    <string name="welcome_start_button">Mulai</string>
+
+    <string name="permission_microphone_title">Izin mikrofon</string>
+    <string name="permission_microphone_reason">Suaramu dikirim langsung ke HP lain di room. Suara tidak direkam dan tidak disimpan.</string>
+    <string name="permission_microphone_denied">Nyambung butuh izin mikrofon supaya suaramu bisa terkirim.</string>
+    <string name="permission_nearby_title">Izin perangkat sekitar</string>
+    <string name="permission_nearby_reason">Dipakai untuk mencari dan menyambung HP lain lewat Bluetooth dan Wi-Fi.</string>
+    <string name="permission_nearby_denied">Nyambung butuh izin perangkat sekitar supaya bisa mencari dan menyambung HP lain.</string>
+    <string name="permission_location_title">Izin lokasi</string>
+    <string name="permission_location_reason">Android versi ini mewajibkan izin lokasi untuk mencari HP lain di sekitar. Lokasimu tidak dilacak dan tidak disimpan.</string>
+    <string name="permission_location_denied">Nyambung butuh izin lokasi akurat supaya bisa mencari HP lain. Lokasimu tidak dilacak.</string>
+    <string name="permission_notifications_title">Izin notifikasi</string>
+    <string name="permission_notifications_reason">Notifikasi menampilkan room yang sedang aktif, supaya mic bisa dibisukan tanpa membuka app.</string>
+    <string name="permission_notifications_denied">Tanpa izin notifikasi, room yang aktif tidak terlihat di notifikasi.</string>
+    <string name="permission_grant_button">Beri izin</string>
+    <string name="permission_open_settings_button">Buka pengaturan</string>
+    <string name="permission_retry_button">Coba lagi</string>
+
+    <string name="display_name_title">Isi nama</string>
+    <string name="display_name_description">Nama ini terlihat oleh orang lain di room.</string>
+    <string name="display_name_label">Nama tampilan</string>
+    <string name="display_name_counter">%1$d/%2$d</string>
+    <string name="display_name_save_button">Simpan nama</string>
+    <string name="error_display_name_empty">Nama belum diisi. Tulis nama 1 sampai 20 karakter.</string>
+    <string name="error_display_name_too_long">Nama terlalu panjang. Pakai paling banyak 20 karakter.</string>
+
+    <string name="home_greeting">Halo, %1$s</string>
     <string name="home_create_room_button">Buat room</string>
+    <string name="home_find_room_button">Cari room</string>
+    <string name="home_settings_description">Pengaturan</string>
+    <string name="home_permission_missing">Izin belum lengkap. Beri izin supaya bisa membuat dan mencari room.</string>
+    <string name="home_permission_button">Beri izin</string>
+    <string name="home_bluetooth_off">Bluetooth mati. Nyalakan Bluetooth untuk membuat atau mencari room.</string>
+    <string name="home_bluetooth_button">Nyalakan Bluetooth</string>
+    <string name="home_wifi_off">Wi-Fi mati. Nyalakan Wi-Fi supaya koneksi antar HP lebih lancar.</string>
+    <string name="home_wifi_button">Nyalakan Wi-Fi</string>
+    <string name="home_location_off">Layanan lokasi mati. Android versi ini butuh layanan lokasi untuk mencari HP lain.</string>
+    <string name="home_location_button">Nyalakan lokasi</string>
 </resources>

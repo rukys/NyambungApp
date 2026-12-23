@@ -10,9 +10,9 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.disinidev.nyambung.core.settings.ThemePreference
 import com.disinidev.nyambung.core.ui.theme.NyambungTheme
 import com.disinidev.nyambung.core.ui.theme.isDarkTheme
 import com.disinidev.nyambung.navigation.NyambungNavHost
@@ -30,12 +30,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val readyState = uiState as? MainUiState.Ready ?: return@setContent
-            NyambungApp(themePreference = readyState.themePreference)
+            NyambungApp(readyState)
         }
     }
 
     @Composable
-    private fun NyambungApp(themePreference: ThemePreference) {
+    private fun NyambungApp(readyState: MainUiState.Ready) {
+        val themePreference = readyState.themePreference
+        val startDestination = remember { readyState.startDestination }
         val isDarkTheme = themePreference.isDarkTheme()
         DisposableEffect(isDarkTheme) {
             val systemBarStyle =
@@ -44,7 +46,7 @@ class MainActivity : ComponentActivity() {
             onDispose {}
         }
         NyambungTheme(themePreference = themePreference) {
-            NyambungNavHost()
+            NyambungNavHost(startDestination = startDestination)
         }
     }
 }

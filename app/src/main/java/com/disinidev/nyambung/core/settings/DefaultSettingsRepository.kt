@@ -22,8 +22,21 @@ class DefaultSettingsRepository
                 .map { preferences -> themePreferenceFrom(preferences[themePreferenceKey]) }
                 .distinctUntilChanged()
 
+        override val displayName: Flow<String?> =
+            storedPreferences()
+                .map { preferences -> preferences[displayNameKey] }
+                .distinctUntilChanged()
+
         override suspend fun setThemePreference(themePreference: ThemePreference) {
             dataStore.edit { preferences -> preferences[themePreferenceKey] = themePreference.name }
+        }
+
+        override suspend fun setDisplayName(displayName: String) {
+            val trimmedName = displayName.trim()
+            require(DisplayNameRules.validate(trimmedName) == DisplayNameValidation.VALID) {
+                "Display name must be 1 to ${DisplayNameRules.MAX_LENGTH} characters"
+            }
+            dataStore.edit { preferences -> preferences[displayNameKey] = trimmedName }
         }
 
         private fun storedPreferences(): Flow<Preferences> =
@@ -37,5 +50,6 @@ class DefaultSettingsRepository
 
         private companion object {
             val themePreferenceKey = stringPreferencesKey("theme_preference")
+            val displayNameKey = stringPreferencesKey("display_name")
         }
     }

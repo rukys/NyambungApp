@@ -7,6 +7,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -57,5 +59,37 @@ class DefaultSettingsRepositoryTest {
                 repository.setThemePreference(ThemePreference.LIGHT)
                 assertEquals(ThemePreference.LIGHT, awaitItem())
             }
+        }
+
+    @Test
+    fun `display name is null before it is saved`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val repository = createRepository()
+
+            repository.displayName.test {
+                assertNull(awaitItem())
+            }
+        }
+
+    @Test
+    fun `saved display name is trimmed`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val repository = createRepository()
+
+            repository.setDisplayName("  Budi  ")
+
+            repository.displayName.test {
+                assertEquals("Budi", awaitItem())
+            }
+        }
+
+    @Test
+    fun `blank display name is rejected`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val repository = createRepository()
+
+            val result = runCatching { repository.setDisplayName("   ") }
+
+            assertTrue(result.exceptionOrNull() is IllegalArgumentException)
         }
 }

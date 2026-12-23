@@ -1,6 +1,7 @@
 package com.disinidev.nyambung.core.settings
 
 import android.content.Context
+import android.os.Build
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -31,5 +32,9 @@ abstract class SettingsModule {
             PreferenceDataStoreFactory.create(
                 produceFile = { context.preferencesDataStoreFile(SETTINGS_FILE_NAME) },
             )
+
+        @Provides
+        @DeviceModel
+        fun provideDeviceModel(): String = Build.MODEL.orEmpty()
     }
 }
