@@ -18,6 +18,13 @@ complexity:
     active: true
   CyclomaticComplexMethod:
     active: true
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 15
+    thresholdInClasses: 15
+    thresholdInInterfaces: 15
+    thresholdInObjects: 15
+    ignorePrivate: true
 
 naming:
   FunctionNaming:
@@ -36,8 +43,13 @@ style:
       - '**/test/**'
       - '**/androidTest/**'
     ignorePropertyDeclaration: true
+    ignoreEnums: true
     ignoreAnnotated:
       - 'Preview'
+  ReturnCount:
+    active: true
+    max: 2
+    excludeGuardClauses: true
   ForbiddenComment:
     active: true
     comments:
