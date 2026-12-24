@@ -1,7 +1,7 @@
 package com.disinidev.nyambung.feature.onboarding.displayname
 
 import com.disinidev.nyambung.MainDispatcherRule
-import com.disinidev.nyambung.core.settings.DisplayNameValidation
+import com.disinidev.nyambung.core.session.NameValidation
 import com.disinidev.nyambung.core.settings.FakeSettingsRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,7 +24,7 @@ class DisplayNameViewModelTest {
         val uiState = createViewModel().uiState.value
 
         assertEquals("2201117TY", uiState.name)
-        assertEquals(DisplayNameValidation.VALID, uiState.validation)
+        assertEquals(NameValidation.VALID, uiState.validation)
         assertFalse(uiState.showsValidation)
     }
 
@@ -43,7 +43,7 @@ class DisplayNameViewModelTest {
 
         viewModel.onAction(DisplayNameAction.NameChanged(""))
 
-        assertEquals(DisplayNameValidation.EMPTY, viewModel.uiState.value.validation)
+        assertEquals(NameValidation.EMPTY, viewModel.uiState.value.validation)
         assertTrue(viewModel.uiState.value.showsValidation)
     }
 

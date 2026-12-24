@@ -34,6 +34,8 @@ internal sealed interface RoomCommand {
         val memberId: MemberId,
     ) : HostCommand
 
+    data object PingDue : HostCommand
+
     data object StopDiscovery : MemberCommand
 
     data class RequestToJoin(

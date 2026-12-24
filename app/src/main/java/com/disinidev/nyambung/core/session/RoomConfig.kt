@@ -6,6 +6,7 @@ data class RoomConfig(
     val discoveryHintDelayMillis: Long = DISCOVERY_HINT_DELAY_MILLIS,
     val disconnectGraceMillis: Long = DISCONNECT_GRACE_MILLIS,
     val reconnectRetryDelayMillis: Long = RECONNECT_RETRY_DELAY_MILLIS,
+    val pingIntervalMillis: Long = PING_INTERVAL_MILLIS,
 ) {
     companion object {
         const val FREE_ROOM_CAPACITY = 6
@@ -13,5 +14,6 @@ data class RoomConfig(
         const val DISCOVERY_HINT_DELAY_MILLIS = 15_000L
         const val DISCONNECT_GRACE_MILLIS = 1_000L
         const val RECONNECT_RETRY_DELAY_MILLIS = 2_000L
+        const val PING_INTERVAL_MILLIS = 2_000L
     }
 }

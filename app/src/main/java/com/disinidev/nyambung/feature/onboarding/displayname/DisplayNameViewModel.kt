@@ -2,9 +2,9 @@ package com.disinidev.nyambung.feature.onboarding.displayname
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.disinidev.nyambung.core.session.NameValidation
 import com.disinidev.nyambung.core.settings.DeviceModel
 import com.disinidev.nyambung.core.settings.DisplayNameRules
-import com.disinidev.nyambung.core.settings.DisplayNameValidation
 import com.disinidev.nyambung.core.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +46,7 @@ class DisplayNameViewModel
         private fun save() {
             val state = mutableUiState.value
             if (state.isSaving || state.isSaved) return
-            if (state.validation != DisplayNameValidation.VALID) {
+            if (state.validation != NameValidation.VALID) {
                 mutableUiState.update { it.copy(showsValidation = true) }
                 return
             }

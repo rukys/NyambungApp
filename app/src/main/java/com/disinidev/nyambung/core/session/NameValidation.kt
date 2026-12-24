@@ -1,6 +1,6 @@
-package com.disinidev.nyambung.core.settings
+package com.disinidev.nyambung.core.session
 
-enum class DisplayNameValidation {
+enum class NameValidation {
     VALID,
     EMPTY,
     TOO_LONG,

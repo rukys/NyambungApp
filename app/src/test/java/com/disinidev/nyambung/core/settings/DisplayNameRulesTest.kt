@@ -1,5 +1,6 @@
 package com.disinidev.nyambung.core.settings
 
+import com.disinidev.nyambung.core.session.NameValidation
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -28,20 +29,20 @@ class DisplayNameRulesTest {
 
     @Test
     fun `empty and blank names are invalid`() {
-        assertEquals(DisplayNameValidation.EMPTY, DisplayNameRules.validate(""))
-        assertEquals(DisplayNameValidation.EMPTY, DisplayNameRules.validate("   "))
+        assertEquals(NameValidation.EMPTY, DisplayNameRules.validate(""))
+        assertEquals(NameValidation.EMPTY, DisplayNameRules.validate("   "))
     }
 
     @Test
     fun `names of one to twenty characters are valid`() {
-        assertEquals(DisplayNameValidation.VALID, DisplayNameRules.validate("B"))
-        assertEquals(DisplayNameValidation.VALID, DisplayNameRules.validate("B".repeat(20)))
-        assertEquals(DisplayNameValidation.VALID, DisplayNameRules.validate("  Budi  "))
+        assertEquals(NameValidation.VALID, DisplayNameRules.validate("B"))
+        assertEquals(NameValidation.VALID, DisplayNameRules.validate("B".repeat(20)))
+        assertEquals(NameValidation.VALID, DisplayNameRules.validate("  Budi  "))
     }
 
     @Test
     fun `names longer than twenty characters are too long`() {
-        assertEquals(DisplayNameValidation.TOO_LONG, DisplayNameRules.validate("B".repeat(21)))
+        assertEquals(NameValidation.TOO_LONG, DisplayNameRules.validate("B".repeat(21)))
     }
 
     @Test

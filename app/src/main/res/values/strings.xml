@@ -41,4 +41,60 @@
     <string name="home_wifi_button">Nyalakan Wi-Fi</string>
     <string name="home_location_off">Layanan lokasi mati. Android versi ini butuh layanan lokasi untuk mencari HP lain.</string>
     <string name="home_location_button">Nyalakan lokasi</string>
+
+    <string name="navigation_back_description">Kembali</string>
+    <plurals name="room_member_count">
+        <item quantity="one">%1$d dari %2$d orang</item>
+        <item quantity="other">%1$d dari %2$d orang</item>
+    </plurals>
+    <string name="room_back_home_button">Kembali ke Beranda</string>
+
+    <string name="create_room_title">Buat room</string>
+    <string name="create_room_description">Nama room terlihat di HP sekitar saat mereka mencari room.</string>
+    <string name="create_room_name_label">Nama room</string>
+    <string name="create_room_counter">%1$d/%2$d</string>
+    <string name="create_room_open_button">Buka room</string>
+    <string name="error_room_name_empty">Nama room belum diisi. Tulis nama 1 sampai 30 karakter.</string>
+    <string name="error_room_name_too_long">Nama room terlalu panjang. Pakai paling banyak 30 karakter.</string>
+
+    <string name="discover_title">Cari room</string>
+    <string name="discover_searching">Mencari room di sekitar…</string>
+    <string name="discover_no_rooms">Belum ada room di sekitar. Dekatkan HP ke host, dan pastikan host sudah membuat room.</string>
+    <string name="discover_search_again_button">Cari lagi</string>
+    <string name="discover_bluetooth_off">Bluetooth mati. Nyalakan Bluetooth untuk mencari room.</string>
+    <string name="discover_bluetooth_button">Nyalakan Bluetooth</string>
+    <string name="error_discover_failed">Tidak bisa mencari room. Pastikan Bluetooth dan Wi-Fi menyala.</string>
+
+    <string name="join_confirm_instruction">Cocokkan kode ini dengan layar host. Menunggu host menerima…</string>
+    <string name="join_confirm_waiting_code">Menyambung ke host…</string>
+    <string name="join_confirm_cancel_button">Batal</string>
+
+    <string name="room_close_button">Tutup room</string>
+    <string name="room_leave_button">Keluar</string>
+    <string name="room_waiting_members">Menunggu anggota. Minta teman buka Nyambung lalu ketuk Cari room.</string>
+    <string name="room_reconnecting">Koneksi ke host terputus. Menyambung ulang…</string>
+    <string name="room_member_host">Host</string>
+    <string name="room_member_self">Kamu</string>
+    <string name="room_member_reconnecting">Menyambung ulang</string>
+    <string name="room_member_muted">Mic dibisukan</string>
+    <string name="room_member_round_trip">Ping %1$d ms</string>
+    <string name="room_close_dialog_title">Tutup room?</string>
+    <string name="room_close_dialog_message">Semua anggota akan keluar.</string>
+    <string name="room_close_dialog_cancel">Batal</string>
+    <string name="room_join_request_title">%1$s ingin bergabung</string>
+    <string name="room_join_request_instruction">Pastikan kode ini sama dengan di HP %1$s</string>
+    <string name="room_join_request_accept">Terima</string>
+    <string name="room_join_request_reject">Tolak</string>
+    <plurals name="room_join_request_waiting">
+        <item quantity="one">%1$d permintaan lain menunggu</item>
+        <item quantity="other">%1$d permintaan lain menunggu</item>
+    </plurals>
+
+    <string name="room_ended_closed_by_host">Room ditutup oleh host.</string>
+    <string name="room_ended_join_rejected">Host menolak permintaan.</string>
+    <string name="room_ended_room_full">Room sudah penuh.</string>
+    <string name="room_ended_reconnect_failed">Tidak bisa menyambung ulang ke host.</string>
+    <string name="room_ended_host_lost">Host tidak ditemukan lagi. Room berakhir.</string>
+    <string name="error_room_create_failed">Tidak bisa membuat room. Pastikan Bluetooth dan Wi-Fi menyala.</string>
+    <string name="error_room_join_failed">Gagal tersambung. Coba lagi lebih dekat ke host.</string>
 </resources>

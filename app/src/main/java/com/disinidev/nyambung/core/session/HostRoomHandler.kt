@@ -20,12 +20,15 @@ import com.disinidev.nyambung.core.protocol.RoomInfoCodec
 import com.disinidev.nyambung.core.transport.EndpointId
 import com.disinidev.nyambung.core.transport.TransportEvent
 import com.disinidev.nyambung.core.transport.TransportResult
+import kotlinx.coroutines.Job
 
 internal class HostRoomHandler(
     private val context: RoomContext,
 ) {
     private val hostedMembers = HostedMembers(context.config.roomCapacity)
     private val joinQueue = HostJoinQueue()
+    private val pingTracker = HostPingTracker(context.clock)
+    private var pingJob: Job? = null
     private var roomId = RoomId(0)
     private var roomName = ""
     private var isAdvertising = false
@@ -45,6 +48,7 @@ internal class HostRoomHandler(
             return
         }
         isAdvertising = true
+        schedulePing()
     }
 
     suspend fun acceptJoinRequest(endpointId: EndpointId) {
@@ -99,7 +103,8 @@ internal class HostRoomHandler(
 
             is LeaveMessage -> removeLeavingMember(memberId)
 
-            is PongMessage,
+            is PongMessage -> recordRoundTrip(memberId, message)
+
             is JoinAcceptedMessage,
             is MemberListMessage,
             is PingMessage,
@@ -107,6 +112,12 @@ internal class HostRoomHandler(
             RoomFullMessage,
             -> Unit
         }
+    }
+
+    fun sendPing() {
+        val connectedEndpointIds = hostedMembers.connectedEndpointIds
+        if (connectedEndpointIds.isNotEmpty()) context.send(connectedEndpointIds, pingTracker.nextPing())
+        schedulePing()
     }
 
     suspend fun onReconnectSlotExpired(memberId: MemberId) {
@@ -227,6 +238,20 @@ internal class HostRoomHandler(
         publishState()
     }
 
+    private fun recordRoundTrip(
+        memberId: MemberId,
+        pongMessage: PongMessage,
+    ) {
+        val roundTripMillis = pingTracker.roundTripMillisOrNull(pongMessage) ?: return
+        hostedMembers.setRoundTripMillis(memberId, roundTripMillis)
+        publishState()
+    }
+
+    private fun schedulePing() {
+        pingJob?.cancel()
+        pingJob = context.schedule(context.config.pingIntervalMillis, RoomCommand.PingDue)
+    }
+
     private suspend fun removeLeavingMember(memberId: MemberId) {
         hostedMembers.remove(memberId)?.let(context.transport::disconnect)
         onMembershipChanged()
@@ -283,6 +308,9 @@ internal class HostRoomHandler(
     }
 
     private fun clear() {
+        pingJob?.cancel()
+        pingJob = null
+        pingTracker.clear()
         hostedMembers.clear()
         joinQueue.clear()
         isAdvertising = false

@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.disinidev.nyambung.core.session.NameValidation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -33,7 +34,7 @@ class DefaultSettingsRepository
 
         override suspend fun setDisplayName(displayName: String) {
             val trimmedName = displayName.trim()
-            require(DisplayNameRules.validate(trimmedName) == DisplayNameValidation.VALID) {
+            require(DisplayNameRules.validate(trimmedName) == NameValidation.VALID) {
                 "Display name must be 1 to ${DisplayNameRules.MAX_LENGTH} characters"
             }
             dataStore.edit { preferences -> preferences[displayNameKey] = trimmedName }

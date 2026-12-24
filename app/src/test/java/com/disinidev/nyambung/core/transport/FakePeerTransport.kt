@@ -20,6 +20,9 @@ class FakePeerTransport internal constructor(
     var isInRange = true
         internal set
 
+    var sentPayloadCount = 0
+        private set
+
     override val events: Flow<TransportEvent> = eventChannel.receiveAsFlow()
 
     override fun setPayloadListener(listener: PayloadListener?) {
@@ -65,6 +68,7 @@ class FakePeerTransport internal constructor(
         endpointId: EndpointId,
         payload: ByteArray,
     ) {
+        sentPayloadCount++
         network.sendPayload(this, endpointId, payload)
     }
 

@@ -147,6 +147,7 @@ class RoomStateMachine(
             is RoomCommand.RejectJoinRequest -> hostRoomHandler.rejectJoinRequest(command.endpointId)
             RoomCommand.CloseRoom -> hostRoomHandler.closeRoom()
             is RoomCommand.ReconnectSlotExpired -> hostRoomHandler.onReconnectSlotExpired(command.memberId)
+            RoomCommand.PingDue -> hostRoomHandler.sendPing()
         }
     }
 

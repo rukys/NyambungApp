@@ -63,7 +63,7 @@ internal class HostedMembers(
         val hostedMember = membersById[memberId] ?: return
         membersById[memberId] =
             hostedMember.copy(
-                member = hostedMember.member.copy(isReconnecting = true),
+                member = hostedMember.member.copy(isReconnecting = true, roundTripMillis = null),
                 endpointId = null,
                 reconnectSlotJob = reconnectSlotJob,
             )
@@ -82,6 +82,14 @@ internal class HostedMembers(
                 reconnectSlotJob = null,
             )
         return hostedMember.endpointId?.takeIf { it != endpointId }
+    }
+
+    fun setRoundTripMillis(
+        memberId: MemberId,
+        roundTripMillis: Long,
+    ) {
+        val hostedMember = membersById[memberId] ?: return
+        membersById[memberId] = hostedMember.copy(member = hostedMember.member.copy(roundTripMillis = roundTripMillis))
     }
 
     fun setMicrophoneMuted(

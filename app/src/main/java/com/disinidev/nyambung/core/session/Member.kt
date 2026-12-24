@@ -7,6 +7,7 @@ data class Member(
     val displayName: String,
     val isMicrophoneMuted: Boolean,
     val isReconnecting: Boolean,
+    val roundTripMillis: Long? = null,
 ) {
     val role: RoomRole
         get() = if (id.isHost) RoomRole.HOST else RoomRole.MEMBER

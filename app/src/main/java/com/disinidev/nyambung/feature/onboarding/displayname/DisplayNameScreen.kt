@@ -31,9 +31,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.disinidev.nyambung.R
+import com.disinidev.nyambung.core.session.NameValidation
 import com.disinidev.nyambung.core.settings.DisplayNameRules
-import com.disinidev.nyambung.core.settings.DisplayNameValidation
 import com.disinidev.nyambung.core.settings.ThemePreference
+import com.disinidev.nyambung.core.ui.component.NameFieldContent
+import com.disinidev.nyambung.core.ui.component.NyambungNameField
 import com.disinidev.nyambung.core.ui.component.NyambungPrimaryButton
 import com.disinidev.nyambung.core.ui.theme.NyambungDimensions
 import com.disinidev.nyambung.core.ui.theme.NyambungTheme
@@ -111,64 +113,38 @@ private fun DisplayNameField(
     onAction: (DisplayNameAction) -> Unit,
 ) {
     val errorResource = uiState.errorResource()
-    OutlinedTextField(
-        value = uiState.name,
-        onValueChange = { name -> onAction(DisplayNameAction.NameChanged(name)) },
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(text = stringResource(R.string.display_name_label)) },
-        leadingIcon = {
-            Icon(painter = painterResource(R.drawable.ic_badge), contentDescription = null)
-        },
-        supportingText = {
-            DisplayNameSupportingText(name = uiState.name, errorResource = errorResource)
-        },
-        isError = errorResource != null,
-        singleLine = true,
-        shape = MaterialTheme.shapes.small,
-        keyboardOptions =
-            KeyboardOptions(
-                capitalization = KeyboardCapitalization.Words,
-                imeAction = ImeAction.Done,
+    NyambungNameField(
+        content =
+            NameFieldContent(
+                value = uiState.name,
+                label = stringResource(R.string.display_name_label),
+                counterText =
+                    stringResource(
+                        R.string.display_name_counter,
+                        DisplayNameRules.length(uiState.name),
+                        DisplayNameRules.MAX_LENGTH,
+                    ),
+                errorText = errorResource?.let { stringResource(it) },
+                iconResource = R.drawable.ic_badge,
             ),
-        keyboardActions = KeyboardActions(onDone = { onAction(DisplayNameAction.SaveClicked) }),
+        onValueChange = { name -> onAction(DisplayNameAction.NameChanged(name)) },
+        onDone = { onAction(DisplayNameAction.SaveClicked) },
     )
-}
-
-@Composable
-private fun DisplayNameSupportingText(
-    name: String,
-    errorResource: Int?,
-) {
-    Row {
-        Text(
-            text = errorResource?.let { stringResource(it) }.orEmpty(),
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(modifier = Modifier.width(NyambungDimensions.spacingSmall))
-        Text(
-            text =
-                stringResource(
-                    R.string.display_name_counter,
-                    DisplayNameRules.length(name),
-                    DisplayNameRules.MAX_LENGTH,
-                ),
-        )
-    }
 }
 
 private fun DisplayNameUiState.errorResource(): Int? {
     if (!showsValidation) return null
     return when (validation) {
-        DisplayNameValidation.VALID -> null
-        DisplayNameValidation.EMPTY -> R.string.error_display_name_empty
-        DisplayNameValidation.TOO_LONG -> R.string.error_display_name_too_long
+        NameValidation.VALID -> null
+        NameValidation.EMPTY -> R.string.error_display_name_empty
+        NameValidation.TOO_LONG -> R.string.error_display_name_too_long
     }
 }
 
 private val previewState =
     DisplayNameUiState(
         name = "Redmi Note 11",
-        validation = DisplayNameValidation.VALID,
+        validation = NameValidation.VALID,
         showsValidation = false,
         isSaving = false,
         isSaved = false,
@@ -190,7 +166,7 @@ private fun DisplayNameScreenEmptyDarkPreview() {
             uiState =
                 previewState.copy(
                     name = "",
-                    validation = DisplayNameValidation.EMPTY,
+                    validation = NameValidation.EMPTY,
                     showsValidation = true,
                 ),
             onAction = {},

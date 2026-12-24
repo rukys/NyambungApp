@@ -16,4 +16,16 @@ sealed interface NyambungDestination {
 
     @Serializable
     data object Home : NyambungDestination
+
+    @Serializable
+    data object CreateRoom : NyambungDestination
+
+    @Serializable
+    data object Discover : NyambungDestination
+
+    @Serializable
+    data object JoinConfirm : NyambungDestination
+
+    @Serializable
+    data object Room : NyambungDestination
 }
